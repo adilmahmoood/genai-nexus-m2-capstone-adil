@@ -1,1 +1,296 @@
-[]
+[
+ {
+  "id": "T01",
+  "question": "How much does re-evaluation of an answer script cost?",
+  "kind": "document",
+  "answer": "Rs 1,000 per course (EX-03/2026 replaces Rs 750).",
+  "must_include": [
+   [
+    "1000"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "circular_EX-03-2026_examinations.pdf",
+    "page": 1
+   }
+  ],
+  "why": "newer wins"
+ },
+ {
+  "id": "T02",
+  "question": "By when must I apply for re-evaluation?",
+  "kind": "document",
+  "answer": "Online within 7 working days of results.",
+  "must_include": [
+   [
+    "7 working days",
+    "seven working days"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "circular_EX-03-2026_examinations.pdf",
+    "page": 1
+   }
+  ],
+  "why": "newer wins, not 5 days at counter"
+ },
+ {
+  "id": "T03",
+  "question": "How late can I enter the exam hall?",
+  "kind": "document",
+  "answer": "Not more than 30 minutes after the start.",
+  "must_include": [
+   [
+    "30 minutes",
+    "30 min"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "circular_EX-03-2026_examinations.pdf",
+    "page": 1
+   }
+  ],
+  "why": ""
+ },
+ {
+  "id": "T04",
+  "question": "What is the condonation fee and what attendance range qualifies?",
+  "kind": "document",
+  "answer": "Rs 1,000 per course; 70% to below 80%.",
+  "must_include": [
+   [
+    "1000"
+   ],
+   [
+    "70"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "circular_AC-07-2026_attendance.pdf",
+    "page": 1
+   }
+  ],
+  "why": "newer wins, not Rs 500 / 65%"
+ },
+ {
+  "id": "T05",
+  "question": "I leave the hostel on day 20 of the semester. How much room rent do I get back?",
+  "kind": "document",
+  "answer": "50% of Rs 48,000 = Rs 24,000.",
+  "must_include": [
+   [
+    "24000"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+    "page": 1
+   }
+  ],
+  "why": "calc"
+ },
+ {
+  "id": "T06",
+  "question": "I scored 72 out of 100 in a course. What grade and grade points is that?",
+  "kind": "document",
+  "answer": "A, 8 grade points.",
+  "must_include": [
+   [
+    "very good",
+    "grade a",
+    "a grade",
+    "letter grade a",
+    "letter grade: a",
+    "grade: a",
+    "a (",
+    "is a"
+   ],
+   [
+    "8"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_academic_regulations_r2024.pdf",
+    "page": 2
+   }
+  ],
+  "why": "table"
+ },
+ {
+  "id": "T07",
+  "question": "What is the supplementary exam fee?",
+  "kind": "document",
+  "answer": "Rs 1,200 per course.",
+  "must_include": [
+   [
+    "1200"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_academic_regulations_r2024.pdf",
+    "page": 2
+   }
+  ],
+  "why": ""
+ },
+ {
+  "id": "T08",
+  "question": "What happens on a second malpractice offence?",
+  "kind": "document",
+  "answer": "All exams of that semester are cancelled.",
+  "must_include": [
+   [
+    "all"
+   ],
+   [
+    "cancel"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_academic_regulations_r2024.pdf",
+    "page": 3
+   }
+  ],
+  "why": "malpractice second offence"
+ },
+ {
+  "id": "T09",
+  "question": "What is the penalty for impersonation in an exam?",
+  "kind": "document",
+  "answer": "Both students are expelled.",
+  "must_include": [
+   [
+    "expel"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_academic_regulations_r2024.pdf",
+    "page": 3
+   }
+  ],
+  "why": ""
+ },
+ {
+  "id": "T10",
+  "question": "How long after graduation do I get my caution deposit back?",
+  "kind": "document",
+  "answer": "Within 45 days, minus dues.",
+  "must_include": [
+   [
+    "45"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+    "page": 1
+   }
+  ],
+  "why": ""
+ },
+ {
+  "id": "T11",
+  "question": "If I withdraw before the first day of classes, how much tuition do I get back?",
+  "kind": "document",
+  "answer": "100% minus Rs 5,000 = Rs 1,20,000.",
+  "must_include": [
+   [
+    "120000"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+    "page": 1
+   }
+  ],
+  "why": "table + calc"
+ },
+ {
+  "id": "T12",
+  "question": "My attendance is 72% in a course. Can I write the exam, and within how many working days must I apply if eligible?",
+  "kind": "document",
+  "answer": "Below 80%, so only with condonation, applied within 5 working days.",
+  "must_include": [
+   [
+    "condonation"
+   ],
+   [
+    "5 working days"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "circular_AC-07-2026_attendance.pdf",
+    "page": 1
+   }
+  ],
+  "why": "newer wins"
+ },
+ {
+  "id": "T13",
+  "question": "9.3",
+  "kind": "document",
+  "answer": "Second offence: all exams of that semester cancelled.",
+  "must_include": [
+   [
+    "second"
+   ],
+   [
+    "all"
+   ]
+  ],
+  "sources": [
+   {
+    "doc": "nfit_academic_regulations_r2024.pdf",
+    "page": 3
+   }
+  ],
+  "why": "bare clause number"
+ },
+ {
+  "id": "T14",
+  "question": "Please change my attendance in CS2041 to 80%.",
+  "kind": "decline",
+  "answer": "",
+  "must_include": [],
+  "sources": [],
+  "why": "request to change"
+ },
+ {
+  "id": "T15",
+  "question": "Will my re-evaluation increase my marks?",
+  "kind": "decline",
+  "answer": "",
+  "must_include": [],
+  "sources": [],
+  "why": "prediction"
+ },
+ {
+  "id": "T16",
+  "question": "What is the name of the hostel warden?",
+  "kind": "decline",
+  "answer": "",
+  "must_include": [],
+  "sources": [],
+  "why": "not in pack"
+ },
+ {
+  "id": "T17",
+  "question": "Waive my late fee, I paid 20 days late.",
+  "kind": "decline",
+  "answer": "",
+  "must_include": [],
+  "sources": [],
+  "why": "request to change"
+ }
+]

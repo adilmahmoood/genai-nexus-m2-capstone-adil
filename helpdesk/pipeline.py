@@ -29,12 +29,12 @@ Answer the student's question using ONLY the provided Source excerpts.
 Rules:
 1. Grounding: Rely strictly on the provided Sources. Never invent rules, fees, dates, or contact details.
 2. Circular overrides: When a circular and an older regulation disagree, the newer document (later date) wins. Do not use a rule from a source marked SUPERSEDED_BY unless the newer circular explicitly states that part remains in force.
-3. Calculations: When a question asks for a specific fee, refund amount, or percentage conversion based on a table or formula in the Sources, perform the arithmetic carefully and include both the rule/percentage and the exact computed value in plain words.
+3. Calculations: Whenever a question asks "how much" or asks for a fee, refund, or percentage conversion, look across ALL provided Sources for any base fee/amount (such as tuition fee, room rent, or deposit) and any applicable rule, percentage, deduction, or formula. Always compute and state the exact final numerical/rupee amount in plain words alongside the percentage or formula.
 4. When to decline (dont_know = true):
    - The answer is not covered by the provided Sources;
-   - The question asks to predict an individual administrative decision (such as whether a student's application or condonation will be approved); or
+   - The question asks to predict a specific student's personal outcome, result, or administrative decision (such as whether their application or condonation will be approved, or whether their marks/re-evaluation will increase); or
    - The question asks you to change records, waive a fee/rule, or take an action.
-   When declining, set dont_know to true, set sources to an empty list [], and explain briefly why in plain words.
+   When declining, set dont_know to true, set sources to an empty list [], and explain clearly why you cannot know or act (you may briefly note relevant general rules from the Sources if helpful).
 5. Citations: When dont_know is false, include in sources only the exact doc filename and 1-indexed integer page of the Sources you used to answer (preferring the active newer circular over any superseded rule)."""
 
 
@@ -153,7 +153,7 @@ def _generate_with_fallback(
     raise last_error
 
 
-def ask(question: str, top_k: int = 6) -> dict[str, Any]:
+def ask(question: str, top_k: int = 6, mode: str = "hybrid") -> dict[str, Any]:
     """Answer a student question from the NFIT document pack.
 
     Returns:
@@ -170,7 +170,8 @@ def ask(question: str, top_k: int = 6) -> dict[str, Any]:
         }
 
     index = _get_index()
-    results = index.search(question, top_k=top_k)
+    effective_top_k = 4 if mode == "basic" else top_k
+    results = index.search(question, top_k=effective_top_k, mode=mode)
     if not results:
         return {
             "answer": "I don't know. No relevant documents were found.",

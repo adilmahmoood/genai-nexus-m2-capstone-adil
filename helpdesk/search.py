@@ -132,14 +132,33 @@ class HybridIndex:
             boost += 0.05
         return boost
 
-    def search(self, query: str, top_k: int = 6) -> list[SearchResult]:
-        """Return top-k relevant chunks, pulling in superseding circulars and cross-refs."""
+    def search(self, query: str, top_k: int = 6, mode: str = "hybrid") -> list[SearchResult]:
+        """Return top-k relevant chunks.
+
+        mode='basic' uses word-only TF-IDF without clause boosts, circular override
+        expansion, or cross-section linking (used as the experiment baseline).
+        mode='hybrid' enables full hybrid scoring and circular/cross-ref expansion.
+        """
         if not query or not query.strip():
             return []
+        if mode not in ("hybrid", "basic"):
+            raise ValueError(f"Unsupported search mode: {mode}")
 
         word_sims = cosine_similarity(
             self._word_vec.transform([query]), self._word_matrix
         ).ravel()
+
+        if mode == "basic":
+            ranked = sorted(
+                ((idx, float(word_sims[idx])) for idx in range(len(self.chunks))),
+                key=lambda item: item[1],
+                reverse=True,
+            )[:top_k]
+            return [
+                SearchResult(chunk=self.chunks[idx], score=round(score, 4))
+                for idx, score in ranked
+            ]
+
         char_sims = cosine_similarity(
             self._char_vec.transform([query]), self._char_matrix
         ).ravel()

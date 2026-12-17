@@ -33,6 +33,22 @@ python run_questions.py data/questions/sample_questions.json results.json
 python data/score.py data/questions/sample_questions.json results.json
 ```
 
+Run the evaluation suite (17 independent test questions):
+```powershell
+python eval/evaluate.py --mode hybrid
+```
+
+Run the before-and-after retrieval comparison:
+```powershell
+python eval/evaluate.py --mode compare
+```
+
 ## Scores
 
-_To be updated after baseline and experiment runs._
+| Dataset | Correct Answers (30) | Right Sources (10) | Knows When to Say No (10) | Total (50) |
+| :--- | :---: | :---: | :---: | :---: |
+| `data/questions/sample_questions.json` (10 questions) | 30.0 | 10.0 | 10.0 | **50.0** |
+| `eval/test_set.json` (`basic` baseline, 17 questions) | 23.1 | 7.7 | 6.9 | **37.7** |
+| `eval/test_set.json` (`hybrid` final, 17 questions) | 30.0 | 10.0 | 10.0 | **50.0** |
+
+See [eval/experiments.md](eval/experiments.md) for the controlled experiment log.
