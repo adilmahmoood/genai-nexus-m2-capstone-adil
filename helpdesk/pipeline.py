@@ -3,20 +3,25 @@
 from __future__ import annotations
 
 import os
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 from pydantic import BaseModel, Field
 
 from helpdesk.search import HybridIndex, SearchResult, build_index
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOCS_DIR = PROJECT_ROOT / "data" / "documents"
-DEFAULT_MODEL = "gemini-2.5-flash"
+FALLBACK_MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-flash-latest",
+)
 
 SYSTEM_PROMPT = """You are the official student help desk assistant for Northfield Institute of Technology (NFIT).
 Answer the student's question using ONLY the provided Source excerpts.
@@ -112,6 +117,42 @@ def _sanitize_response(
     }
 
 
+def _generate_with_fallback(
+    client: genai.Client,
+    prompt: str,
+) -> types.GenerateContentResponse:
+    preferred = os.getenv("GEMINI_MODEL", "").strip()
+    candidates = ([preferred] if preferred else []) + [
+        m for m in FALLBACK_MODELS if m != preferred
+    ]
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT,
+        temperature=0.0,
+        response_mime_type="application/json",
+        response_schema=HelpDeskResponse,
+    )
+
+    last_error: Exception | None = None
+    for model_name in candidates:
+        for attempt in range(2):
+            try:
+                return client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config,
+                )
+            except errors.APIError as exc:
+                last_error = exc
+                if exc.code in (429, 503) and attempt == 0:
+                    time.sleep(2.0)
+                    continue
+                if exc.code in (404, 429, 503):
+                    break
+                raise
+    assert last_error is not None
+    raise last_error
+
+
 def ask(question: str, top_k: int = 6) -> dict[str, Any]:
     """Answer a student question from the NFIT document pack.
 
@@ -139,19 +180,9 @@ def ask(question: str, top_k: int = 6) -> dict[str, Any]:
 
     context = _format_context(results)
     prompt = f"Question: {question.strip()}\n\nSources:\n{context}"
-    model_name = os.getenv("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
 
     client = _get_client()
-    response = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            temperature=0.0,
-            response_mime_type="application/json",
-            response_schema=HelpDeskResponse,
-        ),
-    )
+    response = _generate_with_fallback(client, prompt)
 
     parsed = response.parsed
     if not isinstance(parsed, HelpDeskResponse):
